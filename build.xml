@@ -51,4 +51,10 @@
             <classpath refid="classpath"/>
         </java>
     </target>
+
+    <target name="run-client-gui" depends="compile">
+        <java classname="client.ClientGUI" fork="true" failonerror="true">
+            <classpath refid="classpath"/>
+        </java>
+    </target>
 </project>
