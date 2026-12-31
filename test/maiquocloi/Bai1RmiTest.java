@@ -16,16 +16,21 @@ public class Bai1RmiTest {
     }
 
     public static void main(String[] args) throws Exception {
-        ThuVien tv = (ThuVien) LocateRegistry.getRegistry("localhost", ThuVien.PORT).lookup(ThuVien.NAME);
+        int port = args.length == 0 ? ThuVien.PORT : Integer.parseInt(args[0]);
+        ThuVien tv = (ThuVien) LocateRegistry.getRegistry("localhost", port).lookup(ThuVien.NAME);
         check(tv.cong(ps(1, 2), ps(1, 3)), "5/6");
         check(tv.cong(ps(1, -2), ps(2, 4)), "0");
         check(tv.cong(ps(-3, 4), ps(1, 4)), "-1/2");
         check(tv.cong(ps(Long.MAX_VALUE, 2), ps(Long.MAX_VALUE, 2)), "9223372036854775807");
-        try {
-            ps(1, 0);
-            throw new AssertionError("Mẫu bằng 0 vẫn được chấp nhận");
-        } catch (IllegalArgumentException expected) {
-            System.out.println("OK - 5 tests");
+        check(tv.cong("client-A", new PhanSo("02", "4"), new PhanSo("1", "3")), "5/6");
+        for (String mau : new String[]{"0", "abc", ""}) {
+            try {
+                tv.cong("client-B", new PhanSo("1", mau), ps(1, 2));
+                throw new AssertionError("Mẫu không hợp lệ vẫn được chấp nhận");
+            } catch (IllegalArgumentException expected) {
+                if (expected.getMessage() == null) throw expected;
+            }
         }
+        System.out.println("OK - 8 tests");
     }
 }

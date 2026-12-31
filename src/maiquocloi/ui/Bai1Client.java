@@ -2,7 +2,7 @@ package maiquocloi.ui;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
-import java.math.BigInteger;
+import java.util.UUID;
 import java.rmi.registry.LocateRegistry;
 import java.util.concurrent.ExecutionException;
 import javax.swing.*;
@@ -11,16 +11,22 @@ import maiquocloi.rmi.ThuVien;
 
 public final class Bai1Client extends JFrame {
     private final JTextField host = Ui.field("localhost");
+    private final JTextField port;
+    private final String id = UUID.randomUUID().toString().substring(0, 8);
     private final JTextField tu1 = Ui.field("1"), mau1 = Ui.field("2");
     private final JTextField tu2 = Ui.field("1"), mau2 = Ui.field("3");
     private final JButton cong = Ui.button("Cộng hai phân số", Ui.TEAL);
     private final JTextField ketQua = Ui.field("");
 
-    private Bai1Client() {
-        super("Bài 1 • Cộng phân số qua RMI");
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    Bai1Client(int serverPort) {
+        setTitle("Bài 1 • Client " + id);
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        port = Ui.field(String.valueOf(serverPort));
         JPanel form = Ui.card(new GridLayout(0, 1, 0, 12), 20);
-        form.add(Ui.formField("Địa chỉ Server (cổng " + ThuVien.PORT + ")", host));
+        JPanel connection = Ui.panel(new GridLayout(1, 2, 20, 0));
+        connection.add(Ui.formField("Địa chỉ Server", host));
+        connection.add(Ui.formField("Cổng RMI", port));
+        form.add(connection);
         JPanel inputs = Ui.panel(new GridLayout(1, 2, 20, 0));
         inputs.add(phanSo("Phân số thứ nhất", tu1, mau1));
         inputs.add(phanSo("Phân số thứ hai", tu2, mau2));
@@ -47,19 +53,22 @@ public final class Bai1Client extends JFrame {
     }
 
     private PhanSo doc(JTextField tu, JTextField mau) {
-        return new PhanSo(new BigInteger(tu.getText().trim()), new BigInteger(mau.getText().trim()));
+        return new PhanSo(tu.getText(), mau.getText());
     }
 
     private void tinhTong() {
         ketQua.setText("");
         String diaChi = host.getText().trim();
         final PhanSo a, b;
+        final int congRmi;
         try {
+            congRmi = Integer.parseInt(port.getText().trim());
+            if (congRmi < 1 || congRmi > 65535) throw new NumberFormatException();
             if (diaChi.isEmpty()) throw new IllegalArgumentException("Hãy nhập địa chỉ Server.");
             a = doc(tu1, mau1);
             b = doc(tu2, mau2);
         } catch (NumberFormatException ex) {
-            Ui.error(this, "Hãy nhập số nguyên cho cả tử số và mẫu số.");
+            Ui.error(this, "Cổng phải từ 1 đến 65535.");
             return;
         } catch (IllegalArgumentException ex) {
             Ui.error(this, ex.getMessage());
@@ -71,9 +80,9 @@ public final class Bai1Client extends JFrame {
         new SwingWorker<PhanSo, Void>() {
             @Override
             protected PhanSo doInBackground() throws Exception {
-                ThuVien thuVien = (ThuVien) LocateRegistry.getRegistry(diaChi, ThuVien.PORT)
+                ThuVien thuVien = (ThuVien) LocateRegistry.getRegistry(diaChi, congRmi)
                         .lookup(ThuVien.NAME);
-                return thuVien.cong(a, b);
+                return thuVien.cong(id, a, b);
             }
 
             @Override
@@ -85,7 +94,9 @@ public final class Bai1Client extends JFrame {
                 } catch (InterruptedException ex) {
                     Thread.currentThread().interrupt();
                 } catch (ExecutionException ex) {
-                    Ui.error(Bai1Client.this, "Không gọi được thư viện. Kiểm tra địa chỉ và chạy Bai1Server.");
+                    Ui.error(Bai1Client.this, ex.getCause() instanceof IllegalArgumentException
+                            ? ex.getCause().getMessage()
+                            : "Không gọi được thư viện. Kiểm tra địa chỉ, cổng và phiên bản Server.");
                 }
             }
         }.execute();
@@ -94,7 +105,7 @@ public final class Bai1Client extends JFrame {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             Ui.install();
-            new Bai1Client().setVisible(true);
+            new Bai1Client(ThuVien.PORT).setVisible(true);
         });
     }
 }

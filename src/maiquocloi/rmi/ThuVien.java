@@ -9,4 +9,5 @@ public interface ThuVien extends Remote {
     String NAME = "ThuVienPhanSo";
 
     PhanSo cong(PhanSo a, PhanSo b) throws RemoteException;
+    PhanSo cong(String clientId, PhanSo a, PhanSo b) throws RemoteException;
 }

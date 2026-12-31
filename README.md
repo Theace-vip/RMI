@@ -4,11 +4,11 @@
 
 Mở project trong NetBeans. Bài 1 không cần MySQL.
 
-1. Trong **Source Packages → maiquocloi**, chọn `Bai1Server.java` và nhấn **Shift+F6** (Run File). Giữ Server chạy trên cổng 11991.
-2. Trong **maiquocloi.ui**, chạy `Bai1Client.java` bằng **Shift+F6**.
+1. Dừng bản cũ và chạy lại cả Server lẫn Client cùng phiên bản. Trong **Source Packages → maiquocloi**, chọn `Bai1Server.java` và nhấn **Shift+F6**. Server tự khởi động ở cổng 11991. Nếu cổng bận, nhập cổng khác và bấm **Khởi động**.
+2. Nhấn **Mở Client** trên Server hoặc chạy `maiquocloi.ui.Bai1Client` bằng **Shift+F6** và nhập đúng cổng.
 3. Giữ `localhost` nếu chạy cùng máy. Nhập hai phân số rồi nhấn **Cộng hai phân số**. Ví dụ `1/2 + 1/3 = 5/6`.
 
-Client tạo hai đối tượng `PhanSo` và gọi `ThuVien.cong` qua RMI. Server tính tổng trong `ThuVienImpl`, in phép tính ra Output và trả về phân số tối giản. Mẫu số phải khác 0.
+Client tạo hai đối tượng `PhanSo` và gọi `ThuVien.cong` qua RMI. Mỗi lần bấm cộng gửi mã cửa sổ Client và bốn giá trị gốc. Server ghi thời gian, IP kết nối, mã Client, hai tử số, hai mẫu số và kết quả tối giản hoặc lỗi. Chọn dòng để xem chi tiết. Lịch sử chỉ giữ trong bộ nhớ đến khi đóng cửa sổ Server.
 
 ## Bài 2 — ATM Server (F6)
 
