@@ -1,4 +1,16 @@
-# MaiQuocLoi — Bài 2: ATM Server (Java RMI)
+# MaiQuocLoi — Java RMI
+
+## Bài 1 — Cộng hai phân số
+
+Mở project trong NetBeans. Bài 1 không cần MySQL.
+
+1. Trong **Source Packages → maiquocloi**, chọn `Bai1Server.java` và nhấn **Shift+F6** (Run File). Giữ Server chạy trên cổng 11991.
+2. Trong **maiquocloi.ui**, chạy `Bai1Client.java` bằng **Shift+F6**.
+3. Giữ `localhost` nếu chạy cùng máy. Nhập hai phân số rồi nhấn **Cộng hai phân số**. Ví dụ `1/2 + 1/3 = 5/6`.
+
+Client tạo hai đối tượng `PhanSo` và gọi `ThuVien.cong` qua RMI. Server tính tổng trong `ThuVienImpl`, in phép tính ra Output và trả về phân số tối giản. Mẫu số phải khác 0.
+
+## Bài 2 — ATM Server (F6)
 
 Project Java Application dùng **Java Swing + Java RMI + Ant**, lưu dữ liệu bằng MySQL/MariaDB của XAMPP qua JDBC. Đã kèm MySQL Connector/J 9.2.0 trong `lib`.
 Mã nguồn dùng UTF-8; nên sử dụng NetBeans với JDK 17 hoặc 21 (mã nguồn tương thích cú pháp Java 8).
