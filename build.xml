@@ -1,60 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project name="Bai1FractionRMI" default="run" basedir=".">
+<project name="Bai1FractionRMI" default="default" basedir=".">
     <description>Bai 1: RMI cong hai phan so (server + client)</description>
 
-    <property name="src.dir" value="src"/>
-    <property name="build.dir" value="build"/>
-    <property name="classes.dir" value="${build.dir}/classes"/>
-    <property name="dist.dir" value="dist"/>
-    <property name="jar.file" value="${dist.dir}/Bai1FractionRMI.jar"/>
-    <property name="main.class" value="server.Server"/>
+    <!-- Cac target chuan cua NetBeans: run, run-single, debug, jar, clean... -->
+    <import file="nbproject/build-impl.xml"/>
 
-    <path id="classpath">
-        <pathelement location="${classes.dir}"/>
-    </path>
-
-    <target name="clean">
-        <delete dir="${build.dir}"/>
-        <delete dir="${dist.dir}"/>
-    </target>
-
-    <target name="compile">
-        <mkdir dir="${classes.dir}"/>
-        <javac srcdir="${src.dir}" destdir="${classes.dir}" includeantruntime="false" encoding="UTF-8" debug="true">
-            <classpath refid="classpath"/>
-        </javac>
-    </target>
-
-    <target name="jar" depends="compile">
-        <mkdir dir="${dist.dir}"/>
-        <jar destfile="${jar.file}" basedir="${classes.dir}">
-            <manifest>
-                <attribute name="Main-Class" value="${main.class}"/>
-            </manifest>
-        </jar>
-    </target>
-
-    <target name="run" depends="compile">
-        <java classname="${main.class}" fork="true" failonerror="true">
-            <classpath refid="classpath"/>
-        </java>
-    </target>
-
-    <target name="run-server" depends="compile">
+    <!-- Cac target chay nhanh, goi bang: ant run-server / ant run-client / ant run-client-gui -->
+    <target name="run-server" depends="compile" description="Chay server RMI">
         <java classname="server.Server" fork="true" failonerror="true">
-            <classpath refid="classpath"/>
+            <classpath refid="run.classpath"/>
         </java>
     </target>
 
-    <target name="run-client" depends="compile">
+    <target name="run-client" depends="compile" description="Chay client dong lenh">
         <java classname="client.Client" fork="true" failonerror="true">
-            <classpath refid="classpath"/>
+            <classpath refid="run.classpath"/>
         </java>
     </target>
 
-    <target name="run-client-gui" depends="compile">
+    <target name="run-client-gui" depends="compile" description="Chay client giao dien Swing">
         <java classname="client.ClientGUI" fork="true" failonerror="true">
-            <classpath refid="classpath"/>
+            <classpath refid="run.classpath"/>
         </java>
     </target>
 </project>
