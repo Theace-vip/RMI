@@ -10,7 +10,7 @@ import maiquocloi.model.PhanSo;
 import maiquocloi.rmi.ThuVien;
 
 public final class Bai1Client extends JFrame {
-    private final JTextField host = Ui.field("localhost");
+    private final JTextField host;
     private final JTextField port;
     private final String id = UUID.randomUUID().toString().substring(0, 8);
     private final JTextField tu1 = Ui.field("1"), mau1 = Ui.field("2");
@@ -18,13 +18,14 @@ public final class Bai1Client extends JFrame {
     private final JButton cong = Ui.button("Cộng hai phân số", Ui.TEAL);
     private final JTextField ketQua = Ui.field("");
 
-    Bai1Client(int serverPort) {
+    Bai1Client(String serverHost, int serverPort) {
         setTitle("Bài 1 • Client " + id);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        host = Ui.field(serverHost);
         port = Ui.field(String.valueOf(serverPort));
         JPanel form = Ui.card(new GridLayout(0, 1, 0, 12), 20);
         JPanel connection = Ui.panel(new GridLayout(1, 2, 20, 0));
-        connection.add(Ui.formField("Địa chỉ Server", host));
+        connection.add(Ui.formField("IP hoặc tên miền Server", host));
         connection.add(Ui.formField("Cổng RMI", port));
         form.add(connection);
         JPanel inputs = Ui.panel(new GridLayout(1, 2, 20, 0));
@@ -105,7 +106,7 @@ public final class Bai1Client extends JFrame {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             Ui.install();
-            new Bai1Client(ThuVien.PORT).setVisible(true);
+            new Bai1Client("localhost", ThuVien.PORT).setVisible(true);
         });
     }
 }

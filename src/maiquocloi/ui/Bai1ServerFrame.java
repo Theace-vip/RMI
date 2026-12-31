@@ -15,6 +15,7 @@ import maiquocloi.rmi.ThuVien;
 public final class Bai1ServerFrame extends JFrame {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("dd/MM HH:mm:ss");
     private final Bai1Server server = new Bai1Server(this::ghi);
+    private final JTextField host = Ui.field("localhost");
     private final JTextField port = Ui.field(String.valueOf(ThuVien.PORT));
     private final JButton start = Ui.button("Khởi động", Ui.TEAL);
     private final JButton stop = Ui.button("Dừng Server", Ui.RED);
@@ -39,13 +40,18 @@ public final class Bai1ServerFrame extends JFrame {
         setContentPane(root);
         JPanel top = Ui.card(new BorderLayout(0, 12), 16);
         top.add(Ui.label("Server cộng phân số", 23, true, Ui.NAVY), BorderLayout.NORTH);
-        JPanel controls = Ui.panel(new FlowLayout(FlowLayout.LEFT, 10, 0));
-        controls.add(Ui.label("Cổng RMI", 14, true, Ui.INK));
-        controls.add(port);
+        JPanel settings = Ui.panel(new BorderLayout(14, 0));
+        settings.add(Ui.formField("IP hoặc tên miền Server", host), BorderLayout.CENTER);
+        settings.add(Ui.formField("Cổng RMI", port), BorderLayout.EAST);
+        JPanel controls = Ui.panel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         controls.add(start);
         controls.add(stop);
         controls.add(client);
-        top.add(controls);
+        JPanel config = Ui.panel(new BorderLayout(0, 12));
+        config.add(settings, BorderLayout.NORTH);
+        config.add(Ui.hint("Khác mạng: nhập IP VPN của máy Server. Dùng cùng địa chỉ và cổng trên Client."));
+        config.add(controls, BorderLayout.SOUTH);
+        top.add(config);
         top.add(status, BorderLayout.SOUTH);
         root.add(top, BorderLayout.NORTH);
 
@@ -68,21 +74,24 @@ public final class Bai1ServerFrame extends JFrame {
             server.stop();
             update(false, "Đã dừng Server");
         });
-        client.addActionListener(e -> new Bai1Client(activePort).setVisible(true));
+        client.addActionListener(e -> new Bai1Client(host.getText().trim(), activePort).setVisible(true));
         setMinimumSize(new Dimension(800, 480));
-        setSize(1040, 610);
+        setSize(1040, 690);
         setLocationRelativeTo(null);
-        startServer();
+        update(false, "Nhập địa chỉ mà Client có thể kết nối, sau đó bấm Khởi động.");
     }
 
     private void startServer() {
         try {
             activePort = Integer.parseInt(port.getText().trim());
             if (activePort < 1 || activePort > 65535) throw new NumberFormatException();
-            server.start(activePort);
-            update(true, "Đang chạy  •  " + ThuVien.NAME + "  •  Cổng " + activePort);
+            String address = host.getText().trim();
+            server.start(address, activePort);
+            update(true, "Đang chạy  •  " + address + ":" + activePort + "  •  " + ThuVien.NAME);
         } catch (NumberFormatException ex) {
             update(false, "Nhập cổng từ 1 đến 65535.");
+        } catch (IllegalArgumentException ex) {
+            update(false, "Nhập IP hoặc tên miền Server, không kèm giao thức hoặc cổng.");
         } catch (RemoteException ex) {
             update(false, "Không thể mở cổng " + activePort + ". Hãy thử cổng khác hoặc dừng Server cũ.");
         }
@@ -92,6 +101,7 @@ public final class Bai1ServerFrame extends JFrame {
         status.setText(message);
         status.setForeground(running ? Ui.TEAL : Ui.RED);
         port.setEditable(!running);
+        host.setEditable(!running);
         start.setEnabled(!running);
         stop.setEnabled(running);
         client.setEnabled(running);

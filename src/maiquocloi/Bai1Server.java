@@ -18,12 +18,19 @@ public final class Bai1Server {
         service = new ThuVienImpl(nhatKy);
     }
 
-    public void start(int port) throws RemoteException {
+    public void start(String host, int port) throws RemoteException {
         if (registry != null) return;
+        if (host.isEmpty() || host.equals("0.0.0.0") || host.contains("/") ||
+                host.contains("@") || host.contains("?") || host.contains("#") ||
+                !host.equalsIgnoreCase(java.net.URI.create("rmi://" + host).getHost())) {
+            throw new IllegalArgumentException("Địa chỉ Server không hợp lệ.");
+        }
+        System.setProperty("java.rmi.server.hostname", host);
         try {
             registry = LocateRegistry.createRegistry(port);
-            registry.rebind(ThuVien.NAME, UnicastRemoteObject.exportObject(service, 0));
-        } catch (RemoteException ex) {
+            // Dùng chung một cổng TCP để Client không phải kết nối thêm cổng ngẫu nhiên.
+            registry.rebind(ThuVien.NAME, UnicastRemoteObject.exportObject(service, port));
+        } catch (RemoteException | RuntimeException ex) {
             stop();
             throw ex;
         }

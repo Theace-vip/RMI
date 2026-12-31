@@ -4,9 +4,13 @@
 
 Mở project trong NetBeans. Bài 1 không cần MySQL.
 
-1. Dừng bản cũ và chạy lại cả Server lẫn Client cùng phiên bản. Trong **Source Packages → maiquocloi**, chọn `Bai1Server.java` và nhấn **Shift+F6**. Server tự khởi động ở cổng 11991. Nếu cổng bận, nhập cổng khác và bấm **Khởi động**.
-2. Nhấn **Mở Client** trên Server hoặc chạy `maiquocloi.ui.Bai1Client` bằng **Shift+F6** và nhập đúng cổng.
-3. Giữ `localhost` nếu chạy cùng máy. Nhập hai phân số rồi nhấn **Cộng hai phân số**. Ví dụ `1/2 + 1/3 = 5/6`.
+1. Dừng bản cũ. Trong **Source Packages → maiquocloi**, chạy `Bai1Server.java` bằng **Shift+F6**. Nhập **IP hoặc tên miền Server** và cổng (mặc định 11991), rồi bấm **Khởi động**. Bấm **Dừng Server** để đổi địa chỉ.
+2. Trên máy khác, chạy `maiquocloi.ui.Bai1Client` bằng **Shift+F6** và nhập cùng địa chỉ Server và cổng. Nút **Mở Client** trên Server mở Client tại máy đó và điền sẵn hai ô.
+3. Nhập hai phân số rồi nhấn **Cộng hai phân số**. Ví dụ `1/2 + 1/3 = 5/6`.
+
+Khi chạy cùng máy, dùng `localhost`. Trong cùng mạng LAN, dùng IP LAN của máy Server. Nếu khác mạng, kết nối hai máy vào cùng mạng VPN riêng rồi nhập IP VPN của máy Server trên cả hai máy. Cho phép TCP 11991 (hoặc cổng đã chọn) từ máy Client qua VPN nếu tường lửa đang chặn. Registry và dịch vụ dùng chung cổng này.
+
+Địa chỉ nhập là địa chỉ RMI gửi cho Client để gọi dịch vụ. Ô này không tự tạo đường kết nối giữa hai mạng và không giới hạn giao diện mạng lắng nghe. Bài tập chưa có xác thực hay mã hóa riêng, tránh mở trực tiếp cổng RMI ra Internet.
 
 Client tạo hai đối tượng `PhanSo` và gọi `ThuVien.cong` qua RMI. Mỗi lần bấm cộng gửi mã cửa sổ Client và bốn giá trị gốc. Server ghi thời gian, IP kết nối, mã Client, hai tử số, hai mẫu số và kết quả tối giản hoặc lỗi. Chọn dòng để xem chi tiết. Lịch sử chỉ giữ trong bộ nhớ đến khi đóng cửa sổ Server.
 
