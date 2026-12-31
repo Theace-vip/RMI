@@ -3,3 +3,6 @@ dist/
 nbproject/private/
 *.class
 *.jar
+udp_ftp_files/
+udp_ftp_downloads/
+.freebuff/
